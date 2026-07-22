@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Inquiry — CHONG RO CO., LTD</title>
+  <meta name="description" content="Send a product or partnership inquiry to CHONG RO Co., Ltd.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="assets/img/common/logo.png" alt="CHONG RO Co., Ltd.">
+      <span class="brand-text"><span class="name">CHONG RO</span><span class="sub">Bearing &amp; MRO / EST. 1982</span></span>
+    </a>
+    <nav>
+      <ul class="nav-primary" id="nav">
+        <li><a href="company.html"><span class="num">§01</span> Company</a>
+          <div class="submenu">
+            <a href="company.html#greetings">Greetings</a>
+            <a href="brands.html">Brands</a>
+            <a href="history.html">History</a>
+            <a href="about.html">About CHONG RO</a>
+          </div>
+        </li>
+        <li><a href="certifications.html"><span class="num">§02</span> Product</a>
+          <div class="submenu">
+            <a href="certifications.html">Authorized Distributorship</a>
+            <a href="products.html">Products</a>
+            <a href="references.html">Reference</a>
+          </div>
+        </li>
+        <li><a href="news.html"><span class="num">§03</span> News</a></li>
+        <li><a href="contact.html" class="active"><span class="num">§04</span> Contact</a>
+          <div class="submenu">
+            <a href="contact.html">Location</a>
+            <a href="inquiry.html">Product Inquiry</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://ichongro.shop/" target="_blank" rel="noopener" class="btn btn--accent">Online Shop <span data-arrow>→</span></a>
+      <button class="nav-toggle" onclick="document.getElementById('nav').classList.toggle('is-open')" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Home</a> / <a href="contact.html">Contact</a> / Product Inquiry</p>
+    <p class="eyebrow">§04.02 / CONTACT</p>
+    <h1>Product Inquiry</h1>
+    <p class="lead">Tell us what you need — our sales engineers will respond promptly.</p>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 1fr 320px; gap: var(--sp-7); align-items: start;">
+
+      <!-- Form (static demo — no backend) -->
+      <form class="panel panel--ticked" onsubmit="event.preventDefault(); this.querySelector('.form-ok').style.display='block';">
+        <p class="meta" style="margin-bottom: var(--sp-5);">FIELDS MARKED <span style="color: var(--c-warn);">*</span> ARE REQUIRED</p>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Company <span class="req">*</span></label>
+            <input type="text" name="company" required placeholder="Your company name">
+          </div>
+          <div class="form-field">
+            <label>Contact Name <span class="req">*</span></label>
+            <input type="text" name="name" required placeholder="Full name">
+          </div>
+          <div class="form-field">
+            <label>E-mail <span class="req">*</span></label>
+            <input type="email" name="email" required placeholder="you@company.com">
+          </div>
+          <div class="form-field">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="+__ ____ ______">
+          </div>
+          <div class="form-field">
+            <label>Country</label>
+            <input type="text" name="country" placeholder="Country">
+          </div>
+          <div class="form-field">
+            <label>Inquiry Type</label>
+            <select name="type">
+              <option>Product / Quotation</option>
+              <option>Partnership</option>
+              <option>Technical Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Subject <span class="req">*</span></label>
+            <input type="text" name="subject" required placeholder="Brief subject">
+          </div>
+          <div class="form-field full">
+            <label>Message <span class="req">*</span></label>
+            <textarea name="message" required placeholder="Part numbers, quantities, application details…"></textarea>
+          </div>
+        </div>
+        <div class="flex between mt-5" style="margin-top: var(--sp-5); align-items: center;">
+          <p class="meta" style="margin:0;">OR E-MAIL <a href="mailto:info@ichongro.com">info@ichongro.com</a></p>
+          <button type="submit" class="btn btn--accent">Send Inquiry <span data-arrow>→</span></button>
+        </div>
+        <p class="form-ok panel mt-5" style="display:none; margin-top: var(--sp-5); border-color: var(--c-ok); color: var(--c-ok);">
+          ✓ Thank you. Your inquiry has been captured by the demo form. Connect this form to a backend or e-mail service to receive submissions.
+        </p>
+      </form>
+
+      <!-- Side info -->
+      <aside>
+        <div class="panel">
+          <h4 class="meta" style="color: var(--c-accent); margin-bottom: var(--sp-3);">DIRECT CONTACT</h4>
+          <p class="mono" style="font-size: var(--fs-sm); line-height: 1.9;">
+            <strong>TEL</strong> +82 2-2628-5885<br>
+            <strong>FAX</strong> +82 2-2628-5258<br>
+            <strong>E-MAIL</strong><br>
+            <a href="mailto:info@ichongro.com">info@ichongro.com</a>
+          </p>
+        </div>
+        <div class="panel mt-5" style="margin-top: var(--sp-5);">
+          <h4 class="meta" style="color: var(--c-accent); margin-bottom: var(--sp-3);">RESPONSE TIME</h4>
+          <p style="font-size: var(--fs-sm);">Sales inquiries are handled by experienced engineers at the branch nearest you. Expect a response within one business day.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>CHONG RO CO., LTD</h4>
+        <p class="footer-contact">
+          <span class="label">ADDR</span> CHONGRO bldg. #1, 44, Bucheon-ro 435beon-gil,<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bucheon-si, Gyeonggi-do, Republic of Korea<br>
+          <span class="label">TEL</span>&nbsp; +82 2-2628-5885<br>
+          <span class="label">FAX</span>&nbsp; +82 2-2628-5258<br>
+          <span class="label">MAIL</span> info@ichongro.com
+        </p>
+      </div>
+      <div><h4>Company</h4><a href="company.html">Greetings</a><a href="brands.html">Brands</a><a href="history.html">History</a><a href="about.html">About</a></div>
+      <div><h4>Product</h4><a href="certifications.html">Distributorship</a><a href="products.html">Products</a><a href="references.html">Reference</a></div>
+      <div><h4>Connect</h4><a href="contact.html">Location</a><a href="inquiry.html">Inquiry</a><a href="https://ichongro.shop/" target="_blank" rel="noopener">Online Shop ↗</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2020–2026 CHONG RO CO., LTD. ALL RIGHTS RESERVED.</div>
+      <div class="legal"><a href="privacy.html">Privacy &amp; Terms</a><a href="inquiry.html">Contact Us</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* ============================================================
+   CHONG RO — Industrial Tech / Blueprint Design System
+   ============================================================
+   Aesthetic: minimalist high-tech + technical blueprint
+   - Light blueprint grid background
+   - Monospaced data labels, clean sans body
+   - Single accent: industrial blue
+   - Hairline rules, sharp corners, technical numbering
+   ============================================================ */
+
+/* ---------- 1. Design Tokens ---------- */
+:root {
+  /* Palette */
+  --c-bg:          #f4f6f8;   /* blueprint paper */
+  --c-surface:    #ffffff;    /* card / panel */
+  --c-surface-2:  #eef2f5;    /* subtle alt */
+  --c-ink:        #0b1620;    /* near-black ink */
+  --c-ink-2:      #2a3a47;    /* secondary text */
+  --c-ink-3:      #6b7a86;    /* muted / meta */
+  --c-line:       #c8d2db;    /* hairline */
+  --c-line-soft:  #dde4ea;    /* lighter rule */
+  --c-accent:     #0058a3;    /* industrial blue */
+  --c-accent-2:   #0073e6;    /* hover / link */
+  --c-accent-soft:#e6f0fa;
+  --c-warn:       #d9472a;    /* safety orange-red, sparing */
+  --c-ok:         #1a8a5a;
+
+  /* Typography */
+  --f-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", "IBM Plex Mono", "Consolas", monospace;
+
+  /* Scale */
+  --fs-xs:   11px;
+  --fs-sm:   13px;
+  --fs-base: 15px;
+  --fs-md:   18px;
+  --fs-lg:   24px;
+  --fs-xl:   34px;
+  --fs-2xl:  52px;
+
+  /* Spacing rhythm */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* Layout */
+  --container: 1240px;
+  --radius:    2px;          /* sharp, technical */
+  --header-h:  72px;
+
+  /* Blueprint grid (subtle) */
+  --grid-color: rgba(0, 88, 163, 0.045);
+  --grid-size:  28px;
+}
+
+/* ---------- 2. Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--f-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--c-ink);
+  background-color: var(--c-bg);
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: -1px -1px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--c-accent); text-decoration: none; transition: color .15s; }
+a:hover { color: var(--c-accent-2); }
+ul, ol { list-style: none; }
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; color: var(--c-ink); letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+p  { color: var(--c-ink-2); }
+
+.mono { font-family: var(--f-mono); }
+.meta { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-ink-3);
+        text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* ---------- 4. Layout primitives ---------- */
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-6); }
+.section   { padding: var(--sp-9) 0; }
+.section--tight { padding: var(--sp-7) 0; }
+
+/* Technical section header: § number + title + hairline */
+.sec-head {
+  display: flex; align-items: baseline; gap: var(--sp-4);
+  margin-bottom: var(--sp-7); padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--c-line);
+}
+.sec-head .num { font-family: var(--f-mono); font-size: var(--fs-sm); color: var(--c-accent);
+                 letter-spacing: 0.1em; }
+.sec-head h2 { font-size: var(--fs-xl); }
+.sec-head .tag { margin-left: auto; }
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--f-mono); font-size: var(--fs-sm); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid var(--c-ink); background: var(--c-ink); color: #fff;
+  border-radius: var(--radius); cursor: pointer; transition: all .15s;
+}
+.btn:hover { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+.btn--ghost { background: transparent; color: var(--c-ink); }
+.btn--ghost:hover { background: var(--c-ink); color: #fff; }
+.btn--accent { background: var(--c-accent); border-color: var(--c-accent); }
+.btn--accent:hover { background: var(--c-accent-2); border-color: var(--c-accent-2); }
+.btn [data-arrow] { transition: transform .15s; }
+.btn:hover [data-arrow] { transform: translateX(3px); }
+
+/* ---------- 6. Cards / Panels ---------- */
+.panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  padding: var(--sp-6);
+  position: relative;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.panel:hover { border-color: var(--c-accent); box-shadow: 0 2px 0 var(--c-accent); }
+/* corner ticks — technical drawing feel */
+.panel--ticked::before, .panel--ticked::after {
+  content: ""; position: absolute; width: 8px; height: 8px;
+  border: 1px solid var(--c-accent);
+}
+.panel--ticked::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.panel--ticked::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+/* ---------- 7. Data Table (technical spec style) ---------- */
+.spec-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.spec-table th, .spec-table td {
+  padding: var(--sp-3) var(--sp-4); text-align: left;
+  border-bottom: 1px solid var(--c-line-soft); vertical-align: top;
+}
+.spec-table th {
+  font-family: var(--f-mono); font-size: var(--fs-xs); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-ink-3);
+  background: var(--c-surface-2); border-bottom: 1px solid var(--c-line);
+}
+.spec-table tbody tr:hover { background: var(--c-accent-soft); }
+
+/* ---------- 8. Utilities ---------- */
+.grid { display: grid; gap: var(--sp-5); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.flex { display: flex; }
+.between { justify-content: space-between; align-items: center; }
+.center { justify-content: center; align-items: center; }
+.mt-0{margin-top:0}.mt-2{margin-top:var(--sp-2)}.mt-4{margin-top:var(--sp-4)}
+.mt-5{margin-top:var(--sp-5)}.mt-6{margin-top:var(--sp-6)}.mt-7{margin-top:var(--sp-7)}
+.text-accent { color: var(--c-accent); }
+.text-muted  { color: var(--c-ink-3); }
+.eyebrow {
+  font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-accent);
+  text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: var(--sp-2);
+}
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  h1 { font-size: var(--fs-xl); }
+  h2 { font-size: var(--fs-lg); }
+  .section { padding: var(--sp-7) 0; }
+}
+@media (max-width: 640px) {
+  .grid-4, .grid-2 { grid-template-columns: 1fr; }
+  .container { padding: 0 var(--sp-4); }
+}

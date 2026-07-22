@@ -1,0 +1,21 @@
+# Build artifacts
+node_modules/
+dist/
+build/
+
+# Scraped source material (working data, not part of the site)
+_source/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# Local server cache
+__pycache__/
+*.pyc
